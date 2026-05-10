@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#f0f0ed" />
+  <meta name="apple-mobile-web-app-title" content="AGC Sales Pulse" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>AGC Sales Pulse</title>
+
+  <!-- App icons -->
+  <link rel="apple-touch-icon" href="assets/icons/icon.png">
+  <link rel="icon" type="image/png" href="assets/icons/icon.png">
+
+  <!-- Google Fonts: Geist + Geist Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800;900&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Main stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     HEADER — sticky top bar with brand + nav
+     ══════════════════════════════════════════ -->
+<header class="header">
+  <div class="header-top">
+
+    <!-- Brand identity -->
+    <div class="brand">
+      <div class="brand-logo">
+        <!-- Inline SVG logo (AGC wordmark) -->
+        <svg viewBox="0 0 453 92" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;">
+          <path d="M189.625 46.5643C189.625 43.9719 190.459 41.7501 192.128 39.8979C193.797 38.0797 195.837 37.171 198.248 37.171H267.042C270.04 37.171 272.852 37.7768 275.479 39.0222C278.106 40.2686 280.423 41.9513 282.401 44.1063C284.38 46.2614 285.894 48.787 286.975 51.749C288.057 54.6782 288.583 57.7757 288.583 61.0416V65.3517C288.583 68.6176 288.057 71.7151 286.975 74.6442C285.894 77.5734 284.38 80.1319 282.401 82.2869C280.423 84.4419 278.106 86.1247 275.479 87.3711C272.852 88.6165 270.04 89.2222 267.042 89.2222H173.462C168.548 89.2222 164.19 87.9091 160.358 85.3167C156.526 82.6904 153.281 79.3578 150.561 75.25C147.873 71.1422 145.802 66.5303 144.35 61.4461C142.897 56.3619 142.186 51.4123 142.186 46.5643C142.186 41.7162 142.928 36.632 144.442 31.5817C145.957 26.5653 148.12 21.9863 150.994 17.8785C153.868 13.7717 157.33 10.4042 161.409 7.81177C165.488 5.21937 170.093 3.90625 175.254 3.90625H279.96C282.339 3.90625 284.38 4.81586 286.079 6.63315C287.748 8.45141 288.583 10.6742 288.583 13.2995C288.583 15.9257 287.748 18.1146 286.079 19.9667C284.41 21.784 282.37 22.6936 279.96 22.6936H179.18C174.976 22.6936 171.607 23.5017 169.042 25.1515C166.478 26.7676 164.437 28.7871 162.923 31.1105C161.409 33.4677 160.42 36.0263 159.864 38.8209C159.338 41.6156 159.06 44.208 159.06 46.5643C159.06 48.9215 159.338 51.48 159.864 54.3085C160.389 57.1022 161.409 59.6956 162.923 62.0519C164.406 64.4091 166.447 66.3948 169.042 68.0108C171.607 69.6278 175.007 70.4687 179.18 70.4687H266.3C267.721 70.4687 269.019 69.7623 270.163 68.3147C271.306 66.8661 271.862 65.1833 271.862 63.2305C271.862 61.2777 271.338 59.5601 270.349 58.1463C269.328 56.6987 267.969 55.9913 266.3 55.9913H198.216C195.806 55.9913 193.797 55.0827 192.097 53.2644C190.428 51.4462 189.594 49.2244 189.594 46.5981" fill="#ff4d5a"/>
+          <path d="M306.572 46.5642C306.572 41.6156 307.314 36.632 308.828 31.5817C310.312 26.5653 312.506 21.9863 315.38 17.8785C318.254 13.7717 321.716 10.4042 325.796 7.81177C329.874 5.21937 334.479 3.90625 339.641 3.90625H444.377C446.757 3.90625 448.797 4.81586 450.496 6.63315C452.165 8.45141 453 10.6742 453 13.2995C453 15.9257 452.165 18.1146 450.496 19.9667C448.827 21.784 446.788 22.6936 444.377 22.6936H343.441C339.239 22.6936 335.87 23.5017 333.275 25.1515C330.709 26.7676 328.669 28.7871 327.155 31.1105C325.641 33.4677 324.652 36.0263 324.096 38.8209C323.57 41.6155 323.292 44.208 323.292 46.5642C323.292 48.9215 323.57 51.48 324.096 54.3085C324.652 57.1022 325.641 59.6956 327.155 62.0519C328.669 64.4091 330.678 66.3948 333.275 68.0108C335.839 69.6278 339.239 70.4687 343.441 70.4687H444.377C446.757 70.4687 448.797 71.3783 450.496 73.1966C452.165 75.0139 453 77.2366 453 79.8629C453 82.4892 452.165 84.6771 450.496 86.5292C448.827 88.3475 446.788 89.2561 444.377 89.2561H337.848C332.934 89.2561 328.577 87.943 324.745 85.3506C320.912 82.7243 317.636 79.3916 314.948 75.2839C312.259 71.1761 310.188 66.5632 308.766 61.48C307.314 56.3958 306.603 51.4462 306.603 46.5981" fill="#ff4d5a"/>
+          <path d="M128.009 76.2257C127.545 75.1148 126.927 74.1045 126.217 73.1959L82.5789 9.59546C80.5395 6.59954 77.9121 4.24228 74.6674 2.5595C71.4226 0.875742 68.0224 0 64.4374 0C60.6056 0 57.0206 0.942508 53.6515 2.82851C50.3144 4.71354 47.5946 7.17144 45.5854 10.1683L1.94775 74.1722C0.742405 75.6199 0.155273 77.5049 0.155273 79.8283C0.155273 82.4546 0.990226 84.6425 2.65924 86.4946C4.32736 88.3129 6.36765 89.2215 8.77834 89.2215C11.4049 89.2215 13.6299 88.0439 15.4224 85.6866L30.4115 64.0039H98.5256L113.298 85.5182C114.967 88.01 117.254 89.2215 120.129 89.2215C122.539 89.2215 124.548 88.3129 126.248 86.4946C127.917 84.6764 128.751 82.4546 128.751 79.8283C128.751 78.5152 128.504 77.3365 128.04 76.1918M43.2058 45.4865L57.6077 24.6457C58.3183 23.6016 59.3079 22.4568 60.5745 21.2114C61.842 19.966 63.1086 19.3593 64.4374 19.3593C65.7663 19.3593 67.0338 19.966 68.3004 21.2114C69.5679 22.4568 70.6187 23.6016 71.4528 24.6457L85.7926 45.4865H43.2058Z" fill="#ff4d5a"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-name">Sales Pulse</div>
+        <div class="brand-label">Sales Intelligence</div>
+      </div>
+    </div>
+
+    <!-- Header right: status badges + refresh button -->
+    <div class="header-right">
+      <!-- Active month badge (shown after data loads) -->
+      <div class="active-month-badge" id="activeMonthBadge"></div>
+
+      <!-- Live indicator -->
+      <div class="live-badge">
+        <div class="live-dot"></div>
+        <span>Live</span>
+      </div>
+
+      <!-- Last updated timestamp (hidden until first fetch) -->
+      <div class="last-updated-badge" id="lastUpdatedBadge" style="display:none;">
+        <span class="last-updated-label">Updated</span>
+        <span class="last-updated-time" id="lastUpdatedTime"></span>
+      </div>
+
+      <!-- Refresh button -->
+      <button class="refresh-btn" id="refreshBtn" aria-label="Refresh data">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <polyline points="23 4 23 10 17 10"/>
+          <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Month selection pill bar (populated by JS) -->
+  <div class="month-bar-wrap">
+    <div class="month-bar" id="monthBar"></div>
+  </div>
+</header>
+
+
+<!-- ══════════════════════════════════════════
+     MAIN CONTENT AREA
+     ══════════════════════════════════════════ -->
+<main class="main">
+
+  <!-- Loading state -->
+  <div class="state-wrap" id="stateLoading">
+    <div class="spinner"></div>
+    <div class="state-title">Loading data</div>
+    <div class="state-subtitle">Fetching performance data from Google Sheets…</div>
+  </div>
+
+  <!-- Error state (hidden by default) -->
+  <div class="state-wrap" id="stateError" style="display:none;">
+    <div class="state-icon">⚠️</div>
+    <div class="state-title" style="color:var(--red)">Could not load data</div>
+    <div class="state-msg" id="errMsg"></div>
+  </div>
+
+  <!-- Dashboard (hidden until data loads) -->
+  <div id="dashboard" style="display:none;">
+
+    <!-- ── Summary totals bar ── -->
+    <div class="summary-bar">
+      <div class="summary-item">
+        <div class="summary-item-dot sales"></div>
+        <span class="summary-item-label">Company Sales</span>
+        <span class="summary-item-sep">&middot;</span>
+        <span class="summary-item-value sales" id="sumCompanySales">—</span>
+      </div>
+      <div class="summary-item">
+        <div class="summary-item-dot distrib"></div>
+        <span class="summary-item-label">Van + Other</span>
+        <span class="summary-item-sep">&middot;</span>
+        <span class="summary-item-value distrib" id="sumDistribSales">—</span>
+      </div>
+      <div class="summary-item">
+        <div class="summary-item-dot collect"></div>
+        <span class="summary-item-label">Total Collection</span>
+        <span class="summary-item-sep">&middot;</span>
+        <span class="summary-item-value collect" id="sumCollection">—</span>
+      </div>
+    </div>
+
+    <!-- ── Section header: title + role legend + member count ── -->
+    <div class="section-top">
+      <div class="section-label" id="sectionLabel"></div>
+      <div style="display:flex;align-items:center;gap:14px;">
+        <div class="role-legend">
+          <div class="role-legend-item"><div class="role-dot coord"></div>Coordinator</div>
+          <div class="role-legend-item"><div class="role-dot coll"></div>Collection</div>
+          <div class="role-legend-item"><div class="role-dot exec"></div>Executive</div>
+        </div>
+        <div class="member-count" id="memberCount"></div>
+      </div>
+    </div>
+
+    <!-- ── Team performance cards (populated by JS) ── -->
+    <div class="team-grid" id="teamGrid"></div>
+
+    <!-- Empty state (no sheet data for selected month) -->
+    <div class="state-wrap" id="stateEmpty" style="display:none;">
+      <div class="state-icon">📋</div>
+      <div class="state-title">No data yet</div>
+      <div class="state-subtitle">Fill in Achieved, Targets &amp; Weightage columns in the Google Sheet for this month, then refresh.</div>
+    </div>
+
+    <!-- Footer sync timestamp -->
+    <div class="footer">
+      <div class="footer-dot"></div>
+      <span id="footer"></span>
+    </div>
+  </div>
+
+</main>
+
+<!-- Main application script -->
+<script src="js/app.js"></script>
+</body>
+</html>

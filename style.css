@@ -1,0 +1,797 @@
+/* ============================================================
+   AGC Sales Pulse — Main Stylesheet
+   style.css
+   ============================================================
+   Table of contents:
+     1. Reset & CSS custom properties (design tokens)
+     2. Base / typography
+     3. Header
+     4. Month pill bar
+     5. Main layout
+     6. Summary bar
+     7. Section label & role legend
+     8. Team grid
+     9. Person card
+    10. Card head (avatar, name, score)
+    11. Metrics rows & progress bars
+    12. State screens (loading / error / empty)
+    13. Footer
+    14. Animations & keyframes
+    15. Responsive overrides
+   ============================================================ */
+
+
+/* ── 1. Reset & design tokens ─────────────────────────────── */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* Backgrounds */
+  --bg:        #f0f0ed;
+  --bg2:       #ffffff;
+  --bg3:       #e8e8e4;
+  --bg4:       #ddddd8;
+
+  /* Borders */
+  --border:    rgba(0, 0, 0, 0.07);
+  --border2:   rgba(0, 0, 0, 0.13);
+
+  /* Text */
+  --text:      #111110;
+  --text2:     #555550;
+  --text3:     #999990;
+  --accent:    #1a1a18;
+
+  /* Status colours */
+  --green:     #1a7f4b;
+  --green-bg:  #e8f5ee;
+  --amber:     #92600a;
+  --amber-bg:  #fef3e2;
+  --red:       #c0202a;
+  --red-bg:    #fdecea;
+  --blue:      #1e40af;
+  --blue-bg:   #eff6ff;
+
+  /* Shape tokens */
+  --pill-r:    100px;
+  --card-r:    20px;
+}
+
+
+/* ── 2. Base / typography ─────────────────────────────────── */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Geist', -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100dvh;
+  -webkit-font-smoothing: antialiased;
+}
+
+
+/* ── 3. Header ────────────────────────────────────────────── */
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(240, 240, 237, 0.92);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid var(--border);
+  /* Respect iOS safe area (notch / Dynamic Island) */
+  padding: env(safe-area-inset-top, 0) 0 0;
+}
+
+.header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 28px 12px;
+  gap: 12px;
+}
+
+/* Brand lockup */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #1a1a18 0%, #3a3a36 100%);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+  padding: 6px;
+}
+
+.brand-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.3px;
+}
+
+.brand-label {
+  font-size: 10px;
+  color: var(--text3);
+  margin-top: 1px;
+  letter-spacing: 0.2px;
+}
+
+/* Header right group */
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Active month badge (blue pill showing selected month name) */
+.active-month-badge {
+  display: flex;
+  align-items: center;
+  background: #1a73e8;
+  border: 1px solid #1a73e8;
+  border-radius: var(--pill-r);
+  padding: 5px 12px;
+  font-size: 11px;
+  font-weight: 500;
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(26, 115, 232, 0.3);
+}
+.active-month-badge:empty {
+  display: none;
+}
+
+/* "Live" indicator pill */
+.live-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--pill-r);
+  padding: 5px 12px 5px 10px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text2);
+}
+
+.live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--green);
+  animation: pulse-green 2s ease infinite;
+}
+
+/* Last-updated timestamp pill */
+.last-updated-badge {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--pill-r);
+  padding: 5px 12px;
+  font-size: 11px;
+  color: var(--text3);
+}
+
+.last-updated-label {
+  font-weight: 500;
+}
+
+.last-updated-time {
+  font-family: 'Geist Mono', monospace;
+  font-weight: 500;
+  color: var(--text2);
+}
+
+/* Circular refresh button */
+.refresh-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--bg2);
+  border: 1px solid var(--border2);
+  color: var(--text2);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.18s;
+  flex-shrink: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.refresh-btn:hover  { background: var(--bg3); color: var(--text); }
+.refresh-btn:active { transform: scale(0.92); }
+
+.refresh-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* Spinning state applied by JS while fetching */
+.refresh-btn.spinning svg {
+  animation: spin 0.7s linear infinite;
+}
+
+
+/* ── 4. Month pill bar ────────────────────────────────────── */
+
+.month-bar-wrap {
+  position: relative;
+}
+
+/* Fade-out gradient on right edge to hint scrollability */
+.month-bar-wrap::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 48px;
+  height: 100%;
+  background: linear-gradient(to right, transparent, rgba(240, 240, 237, 0.92));
+  pointer-events: none;
+}
+
+.month-bar {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  padding: 0 0 4px;
+}
+
+.month-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.month-pill {
+  flex-shrink: 0;
+  padding: 7px 18px;
+  border-radius: var(--pill-r);
+  font-size: 12px;
+  font-weight: 500;
+  background: var(--bg2);
+  color: var(--text2);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: all 0.18s;
+  -webkit-tap-highlight-color: transparent;
+  font-family: 'Geist', sans-serif;
+}
+
+.month-pill:hover:not(.active) {
+  background: var(--bg3);
+  color: var(--text);
+  border-color: var(--border2);
+}
+
+.month-pill.active {
+  background: #1a73e8;
+  color: #fff;
+  border-color: #1a73e8;
+  box-shadow: 0 2px 8px rgba(26, 115, 232, 0.35), 0 1px 2px rgba(26, 115, 232, 0.2);
+}
+
+
+/* ── 5. Main layout ───────────────────────────────────────── */
+
+.main {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 28px 24px 80px;
+}
+
+
+/* ── 6. Summary bar ───────────────────────────────────────── */
+
+.summary-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+  animation: fadeUp 0.4s ease both;
+}
+
+.summary-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--pill-r);
+  padding: 6px 14px 6px 10px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  flex-shrink: 0;
+}
+
+.summary-item-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.summary-item-dot.sales   { background: var(--green); }
+.summary-item-dot.distrib { background: var(--blue);  }
+.summary-item-dot.collect { background: var(--amber); }
+
+.summary-item-label {
+  font-size: 11px;
+  color: var(--text3);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.summary-item-sep {
+  font-size: 11px;
+  color: var(--border2);
+  margin: 0 1px;
+}
+
+.summary-item-value {
+  font-size: 12px;
+  font-weight: 700;
+  font-family: 'Geist Mono', monospace;
+  letter-spacing: -0.3px;
+  white-space: nowrap;
+}
+
+.summary-item-value.sales   { color: var(--green); }
+.summary-item-value.distrib { color: var(--blue);  }
+.summary-item-value.collect { color: var(--amber); }
+
+
+/* ── 7. Section label & role legend ──────────────────────── */
+
+.section-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.section-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text2);
+  letter-spacing: -0.1px;
+}
+
+/* Role colour legend */
+.role-legend {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.role-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: var(--text3);
+}
+
+.role-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.role-dot.coord { background: var(--blue);  }
+.role-dot.coll  { background: var(--green); }
+.role-dot.exec  { background: var(--text3); }
+
+/* Member count monospace badge */
+.member-count {
+  font-size: 11px;
+  color: var(--text3);
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--pill-r);
+  padding: 4px 12px;
+  font-family: 'Geist Mono', monospace;
+}
+
+
+/* ── 8. Team grid ─────────────────────────────────────────── */
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 14px;
+}
+
+
+/* ── 9. Person card ───────────────────────────────────────── */
+
+.person-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--card-r);
+  overflow: hidden;
+  transition: box-shadow 0.2s, transform 0.2s;
+  animation: fadeUp 0.5s ease both;
+  position: relative;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.person-card:hover {
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.06), 0 16px 40px rgba(0, 0, 0, 0.1);
+  transform: translateY(-3px);
+}
+
+/* Top-3 rank accent — subtle gradient + coloured glow border */
+.person-card.rank-1 {
+  background: linear-gradient(145deg, #fffef0 0%, #fff 100%);
+  box-shadow: 0 0 0 1.5px rgba(234, 179, 8, 0.15), 0 8px 24px rgba(0, 0, 0, 0.07);
+}
+.person-card.rank-2 {
+  background: linear-gradient(145deg, #f8f9fb 0%, #fff 100%);
+  box-shadow: 0 0 0 1.5px rgba(148, 163, 184, 0.2), 0 8px 24px rgba(0, 0, 0, 0.06);
+}
+.person-card.rank-3 {
+  background: linear-gradient(145deg, #fff8f2 0%, #fff 100%);
+  box-shadow: 0 0 0 1.5px rgba(194, 120, 80, 0.15), 0 8px 24px rgba(0, 0, 0, 0.06);
+}
+
+
+/* ── 10. Card head ────────────────────────────────────────── */
+
+.card-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 20px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* Medal emoji for top-3 */
+.rank-medal {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  font-size: 16px;
+  line-height: 1;
+}
+
+/* Numeric rank badge for rank 4+ */
+.rank-badge {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text3);
+  font-family: 'Geist Mono', monospace;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--pill-r);
+  padding: 2px 8px;
+}
+
+/* Role-coloured avatar tile with initials */
+.avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text2);
+  background: var(--bg3);
+  letter-spacing: -0.3px;
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.6);
+}
+
+.avatar.coord { background: var(--blue-bg);  color: var(--blue);  }
+.avatar.coll  { background: var(--green-bg); color: var(--green); }
+
+/* Name / role / region text */
+.card-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.card-name {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding-right: 36px; /* space for rank badge */
+}
+
+.card-role {
+  font-size: 12px;
+  color: var(--text3);
+  margin-top: 2px;
+}
+
+.card-region {
+  display: inline-block;
+  font-size: 10px;
+  color: var(--text3);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--pill-r);
+  padding: 2px 8px;
+  margin-top: 5px;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+/* Overall score — large numeric display, right-aligned */
+.overall-score {
+  flex-shrink: 0;
+  text-align: right;
+  margin-left: auto;
+  padding-right: 36px;
+}
+
+.score-num {
+  font-size: 28px;
+  font-weight: 800;
+  font-family: 'Geist Mono', monospace;
+  letter-spacing: -2px;
+  line-height: 1;
+}
+
+.score-num .score-unit {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Score colour bands */
+.score-num.great { color: var(--green); }
+.score-num.good  { color: var(--amber); }
+.score-num.poor  { color: var(--red);   }
+.score-num.na    { color: var(--text3); font-size: 18px; }
+
+.score-lbl {
+  font-size: 11px;
+  color: var(--text3);
+  margin-top: 3px;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+
+/* ── 11. Metrics rows & progress bars ─────────────────────── */
+
+.metrics {
+  padding: 4px 0;
+}
+
+.metric-row {
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.metric-row:last-child {
+  border-bottom: none;
+}
+
+/* Inverse metric (return rate) breach → red background row */
+.metric-row.inverse-breach {
+  background: var(--red-bg);
+}
+
+.metric-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.metric-name-wrap {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  gap: 6px;
+}
+
+.metric-name {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text3);
+  white-space: normal;
+  overflow: visible;
+  word-break: break-word;
+}
+
+/* Weightage % pill */
+.metric-weight {
+  font-size: 10px;
+  color: var(--text3);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--pill-r);
+  padding: 1px 7px;
+  flex-shrink: 0;
+  font-family: 'Geist Mono', monospace;
+}
+
+.metric-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+/* Achieved / Target numbers */
+.metric-numbers {
+  font-size: 12px;
+  color: var(--text3);
+  font-family: 'Geist Mono', monospace;
+}
+
+.metric-numbers strong {
+  color: var(--text2);
+  font-weight: 600;
+}
+
+/* Percentage achievement badge */
+.metric-pct-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: var(--pill-r);
+  font-family: 'Geist Mono', monospace;
+}
+
+.metric-pct-badge.great { background: var(--green-bg); color: var(--green); }
+.metric-pct-badge.good  { background: var(--amber-bg); color: var(--amber); }
+.metric-pct-badge.poor  { background: var(--red-bg);   color: var(--red);   }
+.metric-pct-badge.na    { background: var(--bg3);       color: var(--text3); }
+
+/* Limit-exceeded badge for inverse (return rate) metrics */
+.breach-badge {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: var(--pill-r);
+  background: var(--red);
+  color: #fff;
+  font-family: 'Geist', sans-serif;
+  letter-spacing: 0.2px;
+}
+
+/* Progress track & animated fill */
+.prog-track {
+  height: 4px;
+  border-radius: 99px;
+  background: var(--bg3);
+  overflow: hidden;
+}
+
+.prog-fill {
+  height: 100%;
+  border-radius: 99px;
+  /* Width animates from 0 → data-width, driven by JS rAF */
+  transition: width 1s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.prog-fill.great  { background: linear-gradient(90deg, #1a7f4b, #34d079); }
+.prog-fill.good   { background: linear-gradient(90deg, #b45309, #f59e0b); }
+.prog-fill.poor   { background: var(--red); }
+.prog-fill.na     { background: var(--bg4); }
+.prog-fill.breach { background: var(--red); }
+
+
+/* ── 12. State screens ────────────────────────────────────── */
+
+.state-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  gap: 18px;
+  text-align: center;
+  padding: 60px 20px;
+}
+
+/* CSS-only loading spinner */
+.spinner {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 3px solid var(--bg3);
+  border-top-color: var(--accent);
+  animation: spin 0.7s linear infinite;
+}
+
+.state-icon     { font-size: 48px; line-height: 1; }
+.state-title    { font-size: 20px; font-weight: 700; letter-spacing: -0.4px; }
+.state-subtitle { font-size: 13px; color: var(--text3); max-width: 280px; line-height: 1.6; }
+.state-msg      { font-size: 13px; color: var(--text3); max-width: 300px; line-height: 1.6; white-space: pre-line; }
+
+
+/* ── 13. Footer ───────────────────────────────────────────── */
+
+.footer {
+  margin-top: 36px;
+  padding: 16px 0;
+  border-top: 1px solid var(--border);
+  font-size: 11px;
+  color: var(--text3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: 'Geist Mono', monospace;
+}
+
+.footer-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--green);
+  flex-shrink: 0;
+  animation: pulse-green 2s ease infinite;
+}
+
+
+/* ── 14. Animations & keyframes ───────────────────────────── */
+
+/* Cards / bars entrance animation */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Refresh button icon spin */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Green pulsing dot (live badge, footer dot) */
+@keyframes pulse-green {
+  0%,  100% { opacity: 1; box-shadow: 0 0 0 0   rgba(26, 127, 75, 0.4); }
+  50%        { opacity: 0.8; box-shadow: 0 0 0 4px rgba(26, 127, 75, 0);   }
+}
+
+
+/* ── 15. Responsive overrides ─────────────────────────────── */
+
+@media (max-width: 700px) {
+  .header-top  { padding: 12px 16px 10px; }
+  .month-bar   { padding: 0 16px 12px; }
+  .main        { padding: 16px 12px 80px; }
+  .summary-bar { grid-template-columns: 1fr; gap: 8px; }
+  .team-grid   { grid-template-columns: 1fr; }
+  .role-legend { display: none; }
+  .summary-value { font-size: 22px; }
+}
